@@ -1,0 +1,44 @@
+<mujoco model="smartcar">
+  <asset>
+    <mesh name="chassis" file="car/chassis.STL"/>
+    <mesh name="wheel" file="car/wheel.STL"/>
+    <mesh name="front_wheel" file="car/front_wheel.STL"/>
+    <mesh name="connect" file="car/connect.STL"/>
+    <mesh name="jlu" file="car/jlu.STL"/>
+  </asset>
+  <worldbody>
+    <body name="chassis" pos="-0.05 0 0.1" euler="90 0 0">
+      <freejoint/>
+      <geom name="chassis" type="mesh" mesh="chassis" rgba="0.0039 0.5098 0.7765 1" density="2300"/>
+      <site name="imu" pos="0.05 0.02 0.08" rgba="1 1 1 1"/>
+      <camera name="carCamera" pos="0.05 0.1 0.08" euler="0 0 0" />
+      <body name="leftwheel" pos="0 -0.0225 0.1195" euler="0 0 90">
+        <geom name="leftwheel" type="mesh" mesh="wheel" rgba="1 0 0 1"/>
+        <joint name="left" type="hinge" pos="0.0325 0 0.0325" axis="0 1 0"/>
+      </body>
+      <body name="jlu" pos="0.015 0.02 0.1" euler="0 0 0">
+        <geom name="jlu" type="mesh" mesh="jlu" rgba="1 1 1 1"/>
+      </body>
+      <body name="rightwheel" pos="0.125 -0.0225 0.1195" euler="0 0 90">
+        <geom name="rightwheel" type="mesh" mesh="wheel" rgba="0 1 1 1"/>
+        <joint name="right" type="hinge" pos="0.0325 0 0.0325" axis="0 1 0"/>
+      </body>
+      <body name="connect" pos="0.025 0.015 0" euler="0 90 180">
+        <geom name="connect" type="mesh" mesh="connect" rgba="1 0 1 1"/>
+        <joint name="connect" type="hinge" pos="0.025 0 0.025" axis="0 1 0"/>
+        <body name="front" pos="0.0208 0.0375 0.02" euler="90 0 0">
+          <geom name="front" type="mesh" mesh="front_wheel" rgba="1 1 0 1"/>
+          <joint name="front" type="hinge" pos="0.015 0 0.015" axis="0 1 0"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity joint="left" kv="0.001" ctrlrange="-80 80"/>
+    <velocity joint="right" kv="0.001" ctrlrange="-80 80"/>
+  </actuator>
+  <sensor>
+    <accelerometer site="imu"/>
+    <gyro site="imu"/>
+  </sensor>
+</mujoco>

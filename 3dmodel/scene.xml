@@ -1,0 +1,25 @@
+<mujoco model="SmartCarRace">
+    <include file="car.xml" />
+    <visual>
+        <global offwidth="1920" offheight="1080" />
+    </visual>
+    <asset>
+        <mesh name="base" file="race\base.STL" />
+        <mesh name="block" file="race\block.STL" />
+        <mesh name="start" file="race\start.STL" />
+    </asset>
+    <worldbody>
+        <light pos="2 2 10" diffuse="0.8 0.8 0.8"  />
+        <geom size="10 10 0.01" type="plane" rgba="0 0 1 1" />
+        <camera name="mainCamera" pos="2 1 10" euler="0 0 0" />
+        <body pos="-0.225 5 0" euler="90 0 0">
+            <geom type="mesh" mesh="base" rgba="1 1 1 1" />
+            <body pos="4.5 0.002 1.1575" euler="0 90 0">
+                <geom type="mesh" mesh="block" rgba="0 0 0 1" />
+            </body>
+            <body pos="0.035 0.002 4.5" euler="0 90 0">
+                <geom type="mesh" mesh="start" rgba="0 0 0 1" />
+            </body>
+        </body>
+    </worldbody>
+</mujoco>

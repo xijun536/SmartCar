@@ -1,0 +1,1 @@
+pip install mujoco opencv numpy matplotlib
