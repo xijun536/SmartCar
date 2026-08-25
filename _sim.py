@@ -26,6 +26,10 @@ class SmartCar:
         self.fps=fps
         self.targetCost=1/fps
         self.nStep=500//fps
+
+        cv2.namedWindow('SmartCarRace', cv2.WINDOW_NORMAL)
+        cv2.resizeWindow('SmartCarRace', 960, 540)
+
     def run(self,mainFunc):
         start=time()
         self.mainRender.update_scene(self.data,'mainCamera')
